@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forestry data automation | Ashley Yang</title>
+<meta name="description" content="How I automated BC data updates and resolved overlapping forestry polygons using Python, ArcPy and SQL.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Forestry data automation | Ashley Yang">
+<meta property="og:description" content="How I automated BC data updates and resolved overlapping forestry polygons using Python, ArcPy and SQL.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/inter-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body class="page-automation">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap topbar">
+    <a class="brand" href="index.html" aria-label="Ashley Yang, home"><img src="assets/favicon.svg" width="32" height="32" alt="">Ashley Yang</a>
+    <button class="menu-toggle js-only" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open navigation"><svg class="icon icon-menu" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    <nav id="nav" aria-label="Primary"><a class="navlink" href="index.html">Home</a><a class="navlink" href="work.html" aria-current="true">Projects</a><a class="navlink" href="about.html">About</a><a class="navlink" href="life.html">Life</a><a class="button email-button" href="mailto:zyang1228@yahoo.com"><svg class="icon icon-mail" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="2.3" y="4.5" width="19.4" height="15" rx="2.2"/><path d="m3.2 6 8.8 6.7L20.8 6"/></svg>Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<article class="wrap study">
+  <header class="study-header">
+    <div class="crumb"><a href="work.html">Projects</a><span aria-hidden="true">/</span>Meristem Insights Ltd. · 2025–2026</div>
+    <h1>Forestry data automation</h1>
+    <p class="lead">At Meristem Insights, I automated updates for over 200 provincial datasets. I also built a way to resolve overlapping cutblocks so that area reports counted each piece of land once.</p>
+    <p class="technologies"><strong>Tools</strong> Python, ArcPy, ArcGIS Pro, Selenium, Oracle SQL</p>
+  </header>
+  <div class="study-content">
+
+  <h2>Keeping base layers up to date</h2>
+  <p>I used Python and Selenium to download data from BC’s provincial catalogue and ArcPy to consolidate the layers in a file geodatabase. When a layer failed to load or its attributes looked wrong, I traced the issue back to the source and checked the result after processing.</p>
+  <h2>Resolving overlapping cutblocks</h2>
+  <p>Two records can describe different harvesting events on the same land. Summing both polygons would count the shared area twice. For this project, the team needed that area to keep the most recent disturbance date.</p>
+  <figure class="cutblocks">
+    <div class="figure-heading">
+      <h3>Example cutblocks</h3>
+      <div class="switch js-only" role="group" aria-label="Compare cutblock overlaps">
+        <button data-cut="before" aria-pressed="true">Before</button>
+        <button data-cut="after" aria-pressed="false">After</button>
+      </div>
+    </div>
+    <img id="cut-map" src="assets/cutblocks.svg" width="720" height="334" alt="Two cutblocks share a hatched area recorded in both 2021 and 2024">
+    <figcaption>
+      <p aria-live="polite" id="cut-note">The hatched area appears in both records. Adding the two areas would count it twice.</p>
+      <span>Illustrative example with fictional dates and boundaries. No client data is shown.</span>
+    </figcaption>
+  </figure>
+  <h2>How I checked the output</h2>
+  <ol class="steps">
+    <li><strong>Confirm the rule.</strong> I checked with the project team that the latest recorded disturbance should take priority.</li>
+    <li><strong>Resolve the geometry.</strong> I used ArcPy to assign the shared area to the newer record and keep the rest of the earlier polygon intact.</li>
+    <li><strong>Validate the output.</strong> I repaired geometry, checked topology for residual overlaps and compared the output attributes against the source records.</li>
+  </ol>
+  <h2>Making the process repeatable</h2>
+  <p>I documented the date rule and validation checks so the team could rerun them when new records arrived. I also wrote SQL queries and reporting views in Oracle to help check data before delivery.</p>
+
+  </div>
+  <nav class="related" aria-label="Related projects"><h2>Other projects</h2><a href="crown-closure.html">Forest crown closure</a><a href="wetlands.html">Wetland mapping in Atlin</a></nav>
+</article>
+</main>
+<footer><div class="wrap footer">
+ <span>© Ashley Yang</span>
+ <div><a class="inline-icon" href="mailto:zyang1228@yahoo.com"><svg class="icon icon-mail" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="2.3" y="4.5" width="19.4" height="15" rx="2.2"/><path d="m3.2 6 8.8 6.7L20.8 6"/></svg>zyang1228@yahoo.com</a><a href="assets/Ashley_Yang_Resume.pdf" download class="inline-icon"><svg class="icon icon-download" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 16v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/></svg>Résumé (PDF)</a></div>
+</div></footer>
+<dialog class="image-dialog" aria-labelledby="caption">
+  <div class="lightbox-content">
+    <div class="lightbox-head"><p id="caption"></p><button type="button" class="dialog-close" aria-label="Close image"><svg class="icon icon-close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+    <div class="large-image"></div>
+  </div>
+</dialog>
+</body></html>

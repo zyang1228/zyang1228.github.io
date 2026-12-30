@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forest crown closure | Ashley Yang</title>
+<meta name="description" content="Using Sentinel-2 imagery to estimate crown closure in the BC Southern Interior and testing the model on a separate geographic area.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Forest crown closure | Ashley Yang">
+<meta property="og:description" content="Using Sentinel-2 imagery to estimate crown closure in the BC Southern Interior and testing the model on a separate geographic area.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/inter-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body class="page-crown-closure">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap topbar">
+    <a class="brand" href="index.html" aria-label="Ashley Yang, home"><img src="assets/favicon.svg" width="32" height="32" alt="">Ashley Yang</a>
+    <button class="menu-toggle js-only" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open navigation"><svg class="icon icon-menu" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    <nav id="nav" aria-label="Primary"><a class="navlink" href="index.html">Home</a><a class="navlink" href="work.html" aria-current="true">Projects</a><a class="navlink" href="about.html">About</a><a class="navlink" href="life.html">Life</a><a class="button email-button" href="mailto:zyang1228@yahoo.com"><svg class="icon icon-mail" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="2.3" y="4.5" width="19.4" height="15" rx="2.2"/><path d="m3.2 6 8.8 6.7L20.8 6"/></svg>Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<article class="wrap study">
+  <header class="study-header">
+    <div class="crumb"><a href="work.html">Projects</a><span aria-hidden="true">/</span>Remote sensing · 2026</div>
+    <h1>Forest crown closure</h1>
+    <p class="lead">How well can a model estimate forest cover in a place it hasn’t seen before? I used satellite imagery and a separate test area in BC’s Southern Interior to find out.</p>
+    <p class="technologies"><strong>Tools</strong> Python, QGIS, Google Earth Engine, scikit-learn</p>
+  </header>
+  <div class="study-content">
+
+  <dl class="statistics"><div><dt>Inventory polygons</dt><dd>9,443</dd></div><div><dt>Test polygons</dt><dd>1,889</dd></div><div><dt>Lowest mean absolute error</dt><dd>11.72 pts</dd></div></dl>
+  <h2>What I measured</h2>
+  <p>Crown closure describes the percentage of ground covered by tree crowns when viewed from above. I used the Rank 1 tree layer in BC’s Vegetation Resources Inventory (VRI) as the reference for each forest polygon.</p>
+  <p>For each polygon I calculated the average of six spectral bands and three indices from June to August 2021. These included the Normalized Difference Vegetation Index (NDVI), a measure of vegetation greenness.</p>
+
+  <figure class="satellite">
+    <div class="figure-heading">
+      <h3>Sentinel-2 pilot area</h3>
+      <div class="switch js-only" role="group" aria-label="Choose an imagery layer">
+        <button data-layer="colour" aria-pressed="true">Natural colour</button>
+        <button data-layer="ndvi" aria-pressed="false">NDVI</button>
+      </div>
+    </div>
+    <div class="raster">
+      <button type="button" class="photo-button" data-zoom="assets/sentinel-colour.webp" data-caption="Natural colour · Southern Interior, BC · Summer 2021" aria-label="Enlarge image · Natural colour · Southern Interior, BC · Summer 2021">
+    <img src="assets/sentinel-colour.webp" width="1184" height="784" alt="Forest, open areas and lakes in the BC Southern Interior">
+    <span class="expand js-only"><svg class="icon icon-expand" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></span></button>
+      <div class="legend" hidden><span>Low</span><span class="ramp"></span><span>High NDVI</span></div>
+    </div>
+    <figcaption>
+      <p id="layer-copy" aria-live="polite">The natural colour view combines red, green and blue light. Lakes appear dark and clearings look lighter than the surrounding forest.</p>
+      <span>Southern Interior, BC · Contains modified Copernicus Sentinel data (2021).</span>
+    </figcaption>
+  </figure>
+  <h2>Testing in a different area</h2>
+  <p>Nearby forest stands often have similar features. To test how the models performed farther away, I set aside 1,889 northern polygons and excluded another 219 to leave a 500 m gap. That left 7,335 polygons for training.</p>
+  <figure class="split-map">
+    <button type="button" class="photo-button" data-zoom="assets/02_geographic_split.webp" data-caption="Geographic split · Teal for training, orange for testing and grey for the exclusion zone" aria-label="Enlarge image · Geographic split · Teal for training, orange for testing and grey for the exclusion zone">
+    <img src="assets/02_geographic_split.webp" width="1800" height="1577" alt="Training, test and excluded forest polygons" loading="lazy">
+    <span class="expand js-only"><svg class="icon icon-expand" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></span></button>
+    <figcaption>Geographic split. Teal marks training polygons, orange marks test polygons and grey marks exclusions.</figcaption>
+  </figure>
+  <h2>How the models performed</h2>
+  <p>Linear regression had the lowest mean absolute error on the test area. It improved on predicting the training mean by only <strong>0.59 percentage points</strong>. Random Forest was closer to the baseline.</p>
+
+    <div class="comparison">
+      <div class="figure-heading">
+        <h3>Prediction error</h3>
+        <div class="switch js-only" role="group" aria-label="Error metric">
+          <button data-metric="mae" aria-pressed="true">MAE</button><button data-metric="rmse" aria-pressed="false">RMSE</button>
+        </div>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <p id="metric-note">Mean absolute error in percentage points. Lower is better.</p>
+        <div class="bar-row" data-mae="12.305" data-rmse="15.475">
+            <span>Mean baseline</span><div class="rail"><i style="width:76.90625%"></i></div><span class="reading">12.305</span></div><div class="bar-row" data-mae="11.718" data-rmse="14.771">
+            <span>Linear regression</span><div class="rail"><i style="width:73.2375%"></i></div><span class="reading">11.718</span></div><div class="bar-row" data-mae="12.172" data-rmse="15.439">
+            <span>Random Forest</span><div class="rail"><i style="width:76.075%"></i></div><span class="reading">12.172</span></div>
+      </div>
+      <details class="full-table"><summary>All three metrics</summary>
+        <table><caption class="sr">Model scores on all 1,889 test polygons</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">MAE</th><th scope="col">RMSE</th><th scope="col">R²</th></tr></thead>
+          <tbody><tr><th scope="row">Mean baseline</th><td>12.305</td><td>15.475</td><td>−0.038</td></tr><tr><th scope="row">Linear regression</th><td>11.718</td><td>14.771</td><td>0.054</td></tr><tr><th scope="row">Random Forest</th><td>12.172</td><td>15.439</td><td>−0.033</td></tr></tbody>
+        </table>
+        <p>MAE and RMSE are measured in percentage points. R² describes how much of the variation in the test labels the model explains.</p>
+      </details>
+    </div>
+  <h2>What I’d check next</h2>
+  <p>When I audited the inventory, I found that 8,877 of the 9,443 records had interpretation dates before 2021. Some of those forests could have changed before the satellite images were taken.</p>
+  <p>These scores measure agreement with inventory labels at the polygon level. I’d check recent disturbances and collect independent field measurements before using the estimates for forestry decisions.</p>
+  <details class="methods">
+    <summary>Data sources and processing details</summary>
+    <p>I checked polygon geometry, attributes and imagery coverage before extracting predictors on a 20 m BC Albers grid. I used six bands (B2, B3, B4, B8, B11, B12), NDVI, the Normalized Difference Moisture Index and the Normalized Burn Ratio. The count of valid observation days was a quality check.</p>
+    <ul><li><a href="https://catalogue.data.gov.bc.ca/dataset/vri-forest-vegetation-composite-polygons-and-rank-1-layer">BC Vegetation Resources Inventory</a></li>
+    <li><a href="https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED">Copernicus Sentinel-2 surface reflectance on Google Earth Engine</a></li></ul>
+  </details>
+
+  </div>
+  <nav class="related" aria-label="Related projects"><h2>Other projects</h2><a href="wetlands.html">Wetland mapping in Atlin</a><a href="automation.html">Forestry data automation</a></nav>
+</article>
+</main>
+<footer><div class="wrap footer">
+ <span>© Ashley Yang</span>
+ <div><a class="inline-icon" href="mailto:zyang1228@yahoo.com"><svg class="icon icon-mail" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="2.3" y="4.5" width="19.4" height="15" rx="2.2"/><path d="m3.2 6 8.8 6.7L20.8 6"/></svg>zyang1228@yahoo.com</a><a href="assets/Ashley_Yang_Resume.pdf" download class="inline-icon"><svg class="icon icon-download" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 16v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/></svg>Résumé (PDF)</a></div>
+</div></footer>
+<dialog class="image-dialog" aria-labelledby="caption">
+  <div class="lightbox-content">
+    <div class="lightbox-head"><p id="caption"></p><button type="button" class="dialog-close" aria-label="Close image"><svg class="icon icon-close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+    <div class="large-image"></div>
+  </div>
+</dialog>
+</body></html>
