@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 334" width="720" height="334">
+  <title>Overlap assigned to 2024, illustrative example</title>
+  <defs>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#cbd8dc" stroke-width="1.5"/></pattern>
+    <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(37)">
+      <rect width="12" height="12" fill="#fada9f"/><path d="M0 0V12" stroke="#a66a26" stroke-width="5"/>
+    </pattern>
+    <clipPath id="older"><path d="M87 125 168 54 326 50 425 122 381 240 221 278 98 221Z"/></clipPath>
+  </defs>
+  <path fill="#edf2f5" d="M0 0h720v334H0z"/><path fill="url(#grid)" d="M0 0h720v334H0z"/>
+  <g stroke-linejoin="round" stroke-width="3">
+    <path d="M87 125 168 54 326 50 425 122 381 240 221 278 98 221Z" fill="#a2c4df" stroke="#346393"/>
+    <path d="M303 156 451 64 550 81 644 185 547 283 398 277 322 245Z" fill="#418a77" stroke="#145c4a"/>
+    <path d="M303 156 451 64 550 81 644 185 547 283 398 277 322 245Z" clip-path="url(#older)" fill="#418a77" stroke="#145c4a"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="30" font-weight="bold" text-anchor="middle">
+    <text x="206" y="174" fill="#184a74">2021</text><text x="510" y="185" fill="white">2024</text>
+  </g>
+</svg>

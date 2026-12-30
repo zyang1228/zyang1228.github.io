@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 334" width="720" height="334">
+ <title>Illustrative cross-section of three land cover classes</title>
+ <defs>
+  <g id="fir"><path d="M0 0v-80" fill="none" stroke="#395141" stroke-width="4"/><path d="m0-132-22 48h8l-17 35h11l-19 32h78L20-49h11L14-84h8Z" fill="currentColor"/></g>
+  <g id="reeds" stroke-width="3.5" stroke="currentColor" fill="none" stroke-linecap="round"><path d="M0 0v-45M-1 0q-8-24-21-31M1 0q4-27 18-41M8 0q5-17 17-20M-6 0l-8-16"/><path d="M0-36v-14m17 10 4-9" stroke="#806c3d" stroke-width="6"/></g>
+ </defs>
+ <path fill="#eaf2f5" d="M0 0h720v334H0z"/>
+ <path d="M0 231h383v103H0z" fill="#72acc8"/>
+ <path d="M0 235h311M24 258h66m31-10h86m-33 31h82m-214 5h59" fill="none" stroke="#b9dfeb" stroke-width="4"/>
+ <path d="M0 325Q134 316 221 265T385 232Q437 229 491 206T720 143V334H0Z" fill="#a59a6d"/>
+ <path d="M217 267Q258 221 339 221q68 0 115-16l66-22 7 64-66 17q-66 16-127 6t-117-3Z" fill="#9eaf66"/>
+ <path d="M468 201Q564 159 720 138V334H464Z" fill="#638860"/>
+ <path d="M0 327Q169 322 233 287t108-9q81 13 145-15t117-36q53-11 117-10v117H0Z" fill="#8e8567" opacity=".65"/>
+ <g color="#667e3c">
+  <use href="#reeds" transform="translate(251 248) scale(.75)"/><use href="#reeds" transform="translate(283 232)"/><use href="#reeds" transform="translate(314 226) scale(.7)"/>
+  <use href="#reeds" transform="translate(369 224) scale(.83)"/><use href="#reeds" transform="translate(410 220)"/><use href="#reeds" transform="translate(444 212) scale(.72)"/>
+ </g>
+ <g color="#477863">
+  <use href="#fir" transform="translate(503 192) scale(.74)"/><use href="#fir" transform="translate(571 171) scale(.78)"/><use href="#fir" transform="translate(688 145) scale(.85)"/>
+ </g>
+ <g color="#285948"><use href="#fir" transform="translate(540 183) scale(.95)"/><use href="#fir" transform="translate(644 158) scale(.77)"/></g>
+ <g fill="#193d3f" font-family="Arial, sans-serif" font-size="27" text-anchor="middle" font-weight="bold"><text x="116" y="67">Water</text><text x="340" y="67">Wetland</text><text x="551" y="40">Upland</text></g>
+ <g stroke="#58716d" stroke-width="1.8"><path d="M116 85v121m224-121v107M603 41v78"/></g>
+ <g fill="#58716d"><circle cx="116" cy="206" r="4.3"/><circle cx="340" cy="192" r="4.3"/><circle cx="603" cy="119" r="4.3"/></g>
+</svg>
